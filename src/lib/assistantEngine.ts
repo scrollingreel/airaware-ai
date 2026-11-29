@@ -189,7 +189,7 @@ export function generateContextualAssistantReply(
     activityId,
     input.healthProfile
   );
-  const freshness = formatFreshness(snapshot.observedAt);
+  const freshness = formatFreshness(snapshot.observedAt, snapshot.utcOffsetSeconds);
   const windStr =
     snapshot.weather.windSpeedKmh !== null
       ? `${Math.round(snapshot.weather.windSpeedKmh)} km/h ${formatWindDirection(snapshot.weather.windDirectionDeg)}`

@@ -20,8 +20,13 @@ interface ProfileAndNavBarProps {
   onChangeHealthProfile: (profile: HealthProfileId) => void;
 }
 
-const TABS: { id: AppTab; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
-  { id: "overview", label: "Dashboard & Forecast", icon: LayoutDashboard },
+const TABS: {
+  id: AppTab;
+  label: string;
+  mobileLabel?: string;
+  icon: React.ComponentType<{ className?: string }>;
+}[] = [
+  { id: "overview", label: "Dashboard & Forecast", mobileLabel: "Dashboard", icon: LayoutDashboard },
   { id: "planner", label: "Activity Planner", icon: Activity },
   { id: "assistant", label: "AI Assistant", icon: MessageSquareText },
   { id: "guide", label: "Pollutant Guide", icon: BookOpen },
@@ -59,7 +64,14 @@ export function ProfileAndNavBar({
                 }`}
               >
                 <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span className="truncate">{tab.label}</span>
+                {tab.mobileLabel ? (
+                  <>
+                    <span className="truncate sm:hidden">{tab.mobileLabel}</span>
+                    <span className="hidden truncate sm:inline">{tab.label}</span>
+                  </>
+                ) : (
+                  <span className="truncate">{tab.label}</span>
+                )}
               </button>
             );
           })}
